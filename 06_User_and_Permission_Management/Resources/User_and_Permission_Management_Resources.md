@@ -23,7 +23,7 @@
   - Extensive documentation and guides on various aspects of Linux, including user and permission management.
 
 - **Linux.org Tutorials**
-  - [https://www.linux.org/forums/linux-tutorials.122/](https://www.linux.org/forums/linux-tutorials.122/)
+  - [https://www.linux.org/categories/linux-tutorials.122/](https://www.linux.org/categories/linux-tutorials.122/)
   - Tutorials on a wide range of Linux topics, including user management and permissions.
 
 ## Tools

@@ -22,12 +22,8 @@
   - [https://man7.org/linux/man-pages/man5/crontab.5.html](https://man7.org/linux/man-pages/man5/crontab.5.html)
   - Official manual page for crontab, providing detailed syntax and examples.
 
-- **At Command Documentation**
-  - [https://man7.org/linux/man-pages/man1/at.1.html](https://man7.org/linux/man-pages/man1/at.1.html)
-  - Official manual page for the `at` command, with detailed usage information.
-
 - **Process Management with ps, top, and htop**
-  - [https://www.tecmint.com/20-linux-process-monitoring-commands/](https://www.tecmint.com/20-linux-process-monitoring-commands/)
+  - [https://www.tecmint.com/command-line-tools-to-monitor-linux-performance/](https://www.tecmint.com/command-line-tools-to-monitor-linux-performance/)
   - A comprehensive guide to monitoring processes in Linux using various commands.
 
 ## Tools

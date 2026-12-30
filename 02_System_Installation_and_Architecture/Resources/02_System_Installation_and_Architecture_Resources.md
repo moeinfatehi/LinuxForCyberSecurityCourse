@@ -11,10 +11,8 @@ This document provides a list of resources for the "System Installation and Arch
 
 ## Online Courses
 
-- [Linux Installation and Initial Configuration](https://www.pluralsight.com/courses/linux-installation-configuration) on Pluralsight
-  - Covers the basics of Linux installation, including different types of installations and initial system configuration.
-- [Understanding Linux](https://www.coursera.org/learn/understanding-linux) on Coursera
-  - Offers an overview of Linux system architecture with an emphasis on understanding how the operating system works under the hood.
+- [Linux Fundamentals](https://www.coursera.org/learn/linux-fundamentals) on Coursera
+  - Introductory LearnQuest course covering Linux licensing, distributions, services and the command line.
 
 ## Websites
 
