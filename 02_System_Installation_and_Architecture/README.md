@@ -18,7 +18,7 @@ This module is divided into detailed lectures, practical assignments, and supple
 Each lecture dives into specific aspects of system installation and architecture, designed to equip you with practical and theoretical knowledge:
 
 - [Installing Ubuntu](Lectures/01_Installing_Ubuntu.md): Guides you through the process of installing Ubuntu on both physical and virtual machines.
-- [Understanding Linux Architecture](Lectures/02_Understanding_Linux_Architecture.md): Provides an in-depth look at the components that make up the Linux system.
+- [Understanding Linux Architecture](Lectures/02_Understanding_linux_Architecture.md): Provides an in-depth look at the components that make up the Linux system.
 - [Secure Installation Practices](Lectures/03_Secure_Installation_Practices.md): Discusses strategies to ensure a secure setup of Linux systems.
 - [Understanding the Linux Filesystem Hierarchy](Lectures/04_Understanding_the_Linux_Filesystem_Hierarchy.md): Explains the structure and function of directories within the Linux filesystem.
 

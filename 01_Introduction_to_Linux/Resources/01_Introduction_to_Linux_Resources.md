@@ -13,8 +13,6 @@ This document provides a list of resources for the "Introduction to Linux" modul
 
 - [Introduction to Linux](https://www.edx.org/course/introduction-to-linux) on edX
   - A beginner-friendly course that covers the basics of Linux operations.
-- [Linux Essentials](https://www.pluralsight.com/courses/linux-essentials) on Pluralsight
-  - Provides a comprehensive overview of Linux for new users.
 
 ## Websites
 
@@ -27,7 +25,7 @@ This document provides a list of resources for the "Introduction to Linux" modul
 
 - [The Code: Story of Linux documentary](https://www.youtube.com/watch?v=XMm0HsmOTFI)
   - Chronicles the history and impact of Linux.
-- [TED Talks](https://www.ted.com/topics/linux) on Linux and Open Source
-  - Offers a variety of talks about Linux and the open-source software movement.
+- [The mind behind Linux](https://www.ted.com/talks/linus_torvalds_the_mind_behind_linux)
+  - Linus Torvalds at TED2016 on how Linux and Git came about, and on open-source collaboration.
 
 These resources are designed to enhance your understanding and appreciation of Linux's role in the development of modern technology and its cultural significance.
