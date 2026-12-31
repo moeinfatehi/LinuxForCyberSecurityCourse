@@ -34,6 +34,13 @@ Additional resources to complement the lectures and assignments, including recom
 
 - [Introduction to Linux Resources](Resources/01_Introduction_to_Linux_Resources.md): A curated list of materials to enhance your learning experience.
 
+### Quiz
+
+Multiple-choice questions to check what you have taken in from this module. The correct answer is bolded inline in both files, so cover the options as you read if you want to test yourself cold.
+
+- [Course Quiz (English)](../quiz/quiz.md): Questions 1–10 cover the history, philosophy, distributions and real-world applications of Linux.
+- [Course Quiz (Persian)](../quiz/quiz-fa.md): The same ten questions in Persian, numbered identically.
+
 ## SEO Keywords
 
 - Linux training

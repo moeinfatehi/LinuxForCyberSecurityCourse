@@ -34,6 +34,14 @@ In this module, you will learn essential Linux hardening strategies and network 
 - [Linux Hardening and Network Security Resources](Resources/Linux_Hardening_and_Network_Security_Resources.md)
   - Additional materials such as books, online courses, websites, tools, and videos to help you deepen your understanding of Linux hardening and network security.
 
+## Quiz
+
+- [Course Quiz (English)](../quiz/quiz.md)
+  - Questions 94–113 test this module: security fundamentals, system hardening, filesystem and data encryption, network security, and security tooling.
+
+- [Course Quiz (Persian)](../quiz/quiz-fa.md)
+  - The same twenty questions in Persian, numbered identically.
+
 ## Objectives
 
 By the end of this module, you should be able to:

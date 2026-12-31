@@ -25,6 +25,11 @@
 
 - [Package and Software Management Resources](Resources/Package_and_Software_Management_Resources.md)
 
+### Quiz
+
+- [Course Quiz (English)](../quiz/quiz.md) — questions 54–63 cover this module
+- [Course Quiz (Persian)](../quiz/quiz-fa.md) — the same questions, identically numbered
+
 ## Contributing
 
 Please submit a pull request or create an issue for suggestions or enhancements.

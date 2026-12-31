@@ -33,6 +33,13 @@ Enhance your learning with additional materials that complement the lectures and
 
 - [Command Line Mastery Resources](Resources/04_Command_Line_Mastery_Resources.md)
 
+### Quiz
+
+Check your command line knowledge against the course quiz, where questions 25–35 test this module:
+
+- [Course Quiz (English)](../quiz/quiz.md)
+- [Course Quiz (Persian)](../quiz/quiz-fa.md), the same questions under the same numbers
+
 ## Contributing
 
 Your contributions to improve or expand this module are welcome. If you have suggestions or enhancements, please submit a pull request or create an issue.

@@ -34,6 +34,13 @@ Enhance your learning experience with additional materials that complement the l
 
 - [System Installation and Architecture Resources](Resources/02_System_Installation_and_Architecture_Resources.md): A curated list of books, online courses, and websites to deepen your understanding of Linux installation and architecture.
 
+### Quiz
+
+Multiple-choice questions to test your grasp of installing Linux and of how the system is put together:
+
+- [Course Quiz (English)](../quiz/quiz.md): Questions 11–24 cover installation, Linux architecture, secure installation practices and the filesystem hierarchy.
+- [Course Quiz (Persian)](../quiz/quiz-fa.md): The same fourteen questions in Persian, numbered identically.
+
 ## SEO Keywords
 
 - Linux installation guide

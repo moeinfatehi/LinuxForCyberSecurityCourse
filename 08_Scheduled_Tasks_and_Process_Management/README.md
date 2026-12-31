@@ -20,6 +20,11 @@
 
 - [Scheduled Tasks and Process Management Resources](Resources/Scheduled_Tasks_and_Process_Management_Resources.md)
 
+### Quiz
+
+- [Course Quiz (English)](../quiz/quiz.md) — questions 64–74 cover this module
+- [Course Quiz (Persian)](../quiz/quiz-fa.md) — the same questions, identically numbered
+
 ## Contributing
 
 Please submit a pull request or create an issue for suggestions or enhancements.

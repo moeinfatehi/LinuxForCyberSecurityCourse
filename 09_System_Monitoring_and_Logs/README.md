@@ -22,6 +22,11 @@
 
 - [System Monitoring and Logs Resources](Resources/System_Monitoring_and_Logs_Resources.md)
 
+### Quiz
+
+- [Course Quiz (English)](../quiz/quiz.md) — questions 75–93 cover this module
+- [Course Quiz (Persian)](../quiz/quiz-fa.md) — the same questions, identically numbered
+
 ## Contributing
 
 Please submit a pull request or create an issue for suggestions or enhancements.

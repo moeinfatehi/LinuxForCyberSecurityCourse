@@ -22,6 +22,11 @@
 
 - [Networking and Firewalls Resources](Resources/05_Networking_and_Firewalls_Resources.md)
 
+### Quiz
+
+- [Course Quiz (English)](../quiz/quiz.md) — questions 36–44 cover this module
+- [Course Quiz (Persian)](../quiz/quiz-fa.md) — the same questions, identically numbered
+
 ## Contributing
 
 Please submit a pull request or create an issue for suggestions or enhancements.
