@@ -57,7 +57,7 @@ AIDE (Advanced Intrusion Detection Environment) is a file integrity monitoring t
    ```bash
    sudo aideinit
    ```
-   - Doing it by hand instead means running `sudo aide --init` and then moving the result into place. The packaged configuration sets `database_in=file:/var/lib/aide/aide.db` and `database_out=file:/var/lib/aide/aide.db.new`, uncompressed and with no `.gz` suffix:
+   - Doing it by hand instead means running `sudo aide --init` and then moving the result into place. The packaged configuration sets `database_in=file:/var/lib/aide/aide.db` and `database_out=file:/var/lib/aide/aide.db.new`, with no `.gz` suffix on either path even though `gzip_dbout=yes` means the contents are gzip-compressed - AIDE just never appends the extension. So `file` on the database reports gzip compressed data and `zcat` reads it, while plain `cat` or `grep` will only give you binary noise:
    ```bash
    sudo mv /var/lib/aide/aide.db.new /var/lib/aide/aide.db
    ```
