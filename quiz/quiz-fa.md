@@ -625,9 +625,9 @@
    - **C) journalctl**
    - D) awk
 
-91. **چگونه می‌توانید لاگ‌های سرویس `sshd` را با استفاده از `journalctl` نمایش دهید؟**
+91. **چگونه می‌توانید لاگ‌های سرویس SSH را با استفاده از `journalctl` نمایش دهید؟**
    - A) `journalctl -p sshd`
-   - **B) `journalctl -u sshd`**
+   - **B) `journalctl -u ssh`**
    - C) `journalctl --service sshd`
    - D) `journalctl --show sshd`
 
@@ -719,7 +719,7 @@
 
 103. **کدام دستور برای بررسی خدمات شبکه فعال استفاده می‌شود؟**
    - A) `sshd`
-   - **B) `netstat -tuln`**
+   - **B) `ss -tuln`**
    - C) `iptables -l`
    - D) `ps aux`
 
@@ -766,10 +766,10 @@
 
 #### Lecture 06: ارتقاهای امنیتی عملی
 
-110. **کدام دستور برای ایمن‌سازی دایرکتوری‌های لاگ با محدود کردن دسترسی استفاده می‌شود؟**
+110. **کدام دستور برای محدود کردن دسترسی به یک فایل لاگ حساس استفاده می‌شود؟**
    - A) `ufw allow logs`
-   - B) `chmod 777 /var/log`
-   - **C) `chmod 700 /var/log`**
+   - B) `chmod 777 /var/log/auth.log`
+   - **C) `chmod 640 /var/log/auth.log`**
    - D) `auditctl -w /var/log`
 
 111. **هدف از لاگ‌نویسی متمرکز در لینوکس چیست؟**

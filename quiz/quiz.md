@@ -618,9 +618,9 @@
    - **C) journalctl**
    - D) awk
 
-91. **How can you display logs for the `sshd` service using `journalctl`?**
+91. **How can you display logs for the SSH service using `journalctl`?**
    - A) `journalctl -p sshd`
-   - **B) `journalctl -u sshd`**
+   - **B) `journalctl -u ssh`**
    - C) `journalctl --service sshd`
    - D) `journalctl --show sshd`
 
@@ -706,7 +706,7 @@
 
 103. **Which command is used to check active network services?**
    - A) `sshd`
-   - **B) `netstat -tuln`**
+   - **B) `ss -tuln`**
    - C) `iptables -l`
    - D) `ps aux`
 
@@ -751,10 +751,10 @@
 
 #### Lecture 06: Practical Security Enhancements
 
-110. **Which command is used to secure log directories by restricting access?**
+110. **Which command is used to restrict access to a sensitive log file?**
    - A) `ufw allow logs`
-   - B) `chmod 777 /var/log`
-   - **C) `chmod 700 /var/log`**
+   - B) `chmod 777 /var/log/auth.log`
+   - **C) `chmod 640 /var/log/auth.log`**
    - D) `auditctl -w /var/log`
 
 111. **What is the purpose of centralized logging in Linux?**
