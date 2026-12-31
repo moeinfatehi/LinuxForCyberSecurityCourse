@@ -11,14 +11,14 @@ This document provides a list of resources for the "Introduction to Linux" modul
 
 ## Online Courses
 
-- [Introduction to Linux](https://www.edx.org/course/introduction-to-linux) on edX
+- [Introduction to Linux](https://www.edx.org/learn/linux/the-linux-foundation-introduction-to-linux) on edX
   - A beginner-friendly course that covers the basics of Linux operations.
 
 ## Websites
 
 - [DistroWatch](https://distrowatch.com)
   - Tracks news and updates on all major Linux distributions, offering a comparison tool.
-- [Linux.org](https://www.linux.org)
+- [Linux.org](https://www.linux.org/)
   - Features forums, tutorials, and news, suitable for all levels of Linux users.
 
 ## Videos

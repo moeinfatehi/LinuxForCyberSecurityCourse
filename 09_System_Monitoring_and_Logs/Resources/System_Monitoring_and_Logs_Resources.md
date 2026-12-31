@@ -27,7 +27,7 @@
   - The official manual for `awk`, with detailed tutorials and examples.
 
 - **Systemd Journalctl Documentation**
-  - [https://www.freedesktop.org/software/systemd/man/journalctl.html](https://www.freedesktop.org/software/systemd/man/journalctl.html)
+  - [https://www.freedesktop.org/software/systemd/man/latest/journalctl.html](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html)
   - Official documentation for `journalctl`, including usage examples and options.
 
 ## Tools

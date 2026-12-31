@@ -25,7 +25,7 @@ This document provides a curated list of resources to complement and enhance you
   - The official OpenVPN website provides documentation, community forums, and guides to help you set up a secure VPN.
 
 - **SSH.com**
-  - [https://www.ssh.com/ssh/](https://www.ssh.com/ssh/)
+  - [https://www.ssh.com/academy/ssh](https://www.ssh.com/academy/ssh)
   - This site offers detailed guides on SSH protocols, including tutorials on SSH key management and best practices for secure server access.
 
 ## Tools
