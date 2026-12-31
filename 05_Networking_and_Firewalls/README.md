@@ -18,6 +18,8 @@
 
 - [Networking and Firewalls Assignments](Assignments/05_Networking_and_Firewalls_Assignments.md)
 
+All three assignments have solution write-ups, beside the assignment text in the same `Assignments/` folder.
+
 ### Resources
 
 - [Networking and Firewalls Resources](Resources/05_Networking_and_Firewalls_Resources.md)

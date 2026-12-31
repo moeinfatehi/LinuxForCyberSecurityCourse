@@ -16,6 +16,8 @@
 
 - [Scheduled Tasks and Process Management Assignments](Assignments/Scheduled_Tasks_and_Process_Management_Assignments.md)
 
+All three assignments have solution write-ups, beside the assignment text in the same `Assignments/` folder.
+
 ### Resources
 
 - [Scheduled Tasks and Process Management Resources](Resources/Scheduled_Tasks_and_Process_Management_Resources.md)

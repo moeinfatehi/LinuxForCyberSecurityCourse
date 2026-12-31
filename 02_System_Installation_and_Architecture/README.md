@@ -28,6 +28,8 @@ Engage with hands-on tasks that reinforce your learning and apply your knowledge
 
 - [System Installation and Architecture Assignments](Assignments/02_System_Installation_and_Architecture_Assignments.md): Includes tasks such as performing a secure Linux installation, configuring filesystems, and applying security measures.
 
+Solution write-ups are available for Assignments 2 and 3, beside the assignment text in the same `Assignments/` folder. Assignment 1 does not have one yet.
+
 ### Resources
 
 Enhance your learning experience with additional materials that complement the lectures and assignments:

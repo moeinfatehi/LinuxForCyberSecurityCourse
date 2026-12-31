@@ -27,6 +27,8 @@ Engage with practical tasks that reinforce your understanding and skills in comm
 
 - [Command Line Mastery Assignments](Assignments/04_Command_Line_Mastery_Assignments.md)
 
+All four assignments have solution write-ups, beside the assignment text in the same `Assignments/` folder. Try each assignment before you read its write-up.
+
 ### Resources
 
 Enhance your learning with additional materials that complement the lectures and assignments:

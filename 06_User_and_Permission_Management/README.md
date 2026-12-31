@@ -18,6 +18,8 @@
 
 - [User and Permission Management Assignments](Assignments/User_and_Permission_Management_Assignments.md)
 
+All four assignments have solution write-ups, beside the assignment text in the same `Assignments/` folder.
+
 ### Resources
 
 - [User and Permission Management Resources](Resources/User_and_Permission_Management_Resources.md)

@@ -28,6 +28,7 @@ In this module, you will learn essential Linux hardening strategies and network 
 
 - [Linux Hardening and Network Security Assignments](Assignments/Linux_Hardening_and_Network_Security_Assignments.md)
   - Practical tasks to apply your knowledge of Linux hardening and network security, including system hardening, filesystem encryption, network security configurations, and using security tools.
+  - None of these four assignments has a solution write-up yet. Where write-ups exist elsewhere in the course, they sit in the same `Assignments/` folder as the assignment text.
 
 ## Resources
 
