@@ -1,6 +1,6 @@
 # Managing Packages with RPM
 
-RPM (Red Hat Package Manager) is a powerful package management system used by Red Hat-based distributions, such as CentOS and Fedora. RPM simplifies the process of installing, updating, and removing software packages, ensuring that dependencies are managed correctly.
+RPM (Red Hat Package Manager) is a powerful package management system used by Red Hat-based distributions, such as CentOS Stream, Rocky Linux, AlmaLinux, and Fedora. RPM simplifies the process of installing, updating, and removing software packages, ensuring that dependencies are managed correctly.
 
 ## Installing Packages with RPM
 
@@ -10,9 +10,9 @@ To install a package using RPM, use the `rpm -i` command. This command installs 
 
 #### Example: Installing `htop`
 ```bash
-sudo rpm -i htop-2.2.0-3.el7.x86_64.rpm
+sudo rpm -i htop-3.3.0-4.el9.x86_64.rpm
 ```
-- `sudo rpm -i htop-2.2.0-3.el7.x86_64.rpm`: Installs the `htop` package from the specified RPM file.
+- `sudo rpm -i htop-3.3.0-4.el9.x86_64.rpm`: Installs the `htop` package from the specified RPM file.
 
 ### Installing Packages with YUM
 
@@ -44,7 +44,7 @@ To remove a package using YUM, use the `yum remove` command.
 ```bash
 sudo yum remove htop
 ```
-- `sudo yum remove htop`: Removes the `htop` package and its dependencies.
+- `sudo yum remove htop`: Removes the `htop` package along with anything that depends on it. Dependencies that nothing else requires are removed too, because `clean_requirements_on_remove` defaults to true.
 
 ## Updating Packages with YUM
 
