@@ -1,4 +1,6 @@
-### Lecture 01: History of Linux
+### Topic 1: Introduction to Linux
+
+#### Lecture 01: History of Linux
 
 1. **Who launched the GNU Project in 1983?**
    - A) Linus Torvalds
@@ -12,7 +14,7 @@
    - C) A dragon
    - D) An eagle
 
-### Lecture 02: Philosophy of Free Software
+#### Lecture 02: Philosophy of Free Software
 
 3. **Which of the following is one of the four essential freedoms defined by the Free Software Foundation?**
    - **A) The freedom to use the software for any purpose**
@@ -26,7 +28,7 @@
    - C) 1991
    - D) 2000
 
-### Lecture 03: Overview of Linux Distributions
+#### Lecture 03: Overview of Linux Distributions
 
 5. **Which component of a Linux distribution is responsible for managing hardware resources?**
    - A) System Libraries
@@ -46,7 +48,7 @@
    - C) Debian
    - **D) Kali Linux**
 
-### Lecture 04: Real-World Applications of Linux
+#### Lecture 04: Real-World Applications of Linux
 
 8. **Which sector primarily uses Linux for its stability, security, and lower total cost of ownership?**
    - A) Desktop Computing
@@ -67,8 +69,9 @@
    - D) CentOS
 
 
-## Topic2
-### Lecture 01: Installing Ubuntu
+### Topic 2: System Installation and Architecture
+
+#### Lecture 01: Installing Ubuntu
 
 11. **What tool can be used to create a bootable USB drive for installing Ubuntu?**
     - A) Notepad
@@ -82,7 +85,7 @@
     - **C) `sudo apt update && sudo apt upgrade`**
     - D) `sudo dnf update && sudo dnf upgrade`
 
-### Lecture 02: Understanding Linux Architecture
+#### Lecture 02: Understanding Linux Architecture
 
 13. **What is the main role of the kernel in Linux architecture?**
     - A) Managing user interfaces
@@ -102,7 +105,7 @@
     - C) Interpreting user commands
     - D) Managing network operations
 
-### Lecture 03: Secure Installation Practices
+#### Lecture 03: Secure Installation Practices
 
 16. **What is the recommended practice for managing the root account during installation?**
     - A) Enable root login
@@ -116,7 +119,7 @@
     - C) Cron
     - D) Swap
 
-### Lecture 04: Understanding the Linux Filesystem Hierarchy
+#### Lecture 04: Understanding the Linux Filesystem Hierarchy
 
 18. **Which directory contains essential user binaries that must be available when the system is in single-user mode?**
     - A) /etc
@@ -160,8 +163,9 @@
     - C) /lib
     - D) /sbin
 
-## Topic3
-### Lecture 01: Basic to Advanced Command Line Operations
+### Topic 4: Command Line Mastery
+
+#### Lecture 01: Basic to Advanced Command Line Operations
 
 25. **What command is used to display the current directory path?**
     - **A) `pwd`**
@@ -181,7 +185,7 @@
     - **C) Search for patterns within files**
     - D) Delete files
 
-### Lecture 02: File and Directory Management
+#### Lecture 02: File and Directory Management
 
 28. **Which command creates a directory and all necessary parent directories?**
     - **A) `mkdir -p`**
@@ -201,7 +205,7 @@
     - C) Sets the file to be read and write for the owner, and read only for the group and others
     - D) Sets the file to be read and execute for everyone
 
-### Lecture 03: Introduction to Shell Scripting for Automating Tasks
+#### Lecture 03: Introduction to Shell Scripting for Automating Tasks
 
 31. **What symbol is used to start a comment in a shell script?**
     - **A) `#`**
