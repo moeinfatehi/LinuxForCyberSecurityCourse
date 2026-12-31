@@ -185,11 +185,17 @@ partition if you depend on it, monitor the free space, and know which action you
 -e 2
 ```
 
-This sets the audit subsystem to immutable: no rule can be added, changed or removed until the next
-reboot, even by root. That is a genuine integrity property — an attacker who gains root cannot quietly
-disable the watch on `/etc/passwd` without rebooting the machine, and a reboot is itself a loud event.
-The cost is that you cannot change the rules either, so put it last, get the rules right first, and
-expect to reboot to change them. Do not add it until you have tested the rest.
+This sets the audit subsystem to immutable. `auditctl(8)` is precise about what that means: *"To lock the
+audit configuration so that it can't be changed, pass a 2 as the argument. Locking the configuration is
+intended to be the last command in audit.rules for anyone wishing this feature to be active. Any attempt
+to change the configuration in this mode will be audited and denied. The configuration can only be
+changed by rebooting the machine."*
+
+That is a genuine integrity property, and note the "audited and denied" part — an attacker who gains root
+cannot disable the watch on `/etc/passwd` at all without rebooting, and the attempt itself generates a
+record. A reboot is then a loud event in its own right. The cost is that you cannot change the rules
+either, so put it last, get the rules right first, and expect to reboot to change them. Do not add it
+until you have tested the rest.
 
 ---
 
