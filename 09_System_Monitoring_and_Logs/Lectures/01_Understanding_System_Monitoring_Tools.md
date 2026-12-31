@@ -88,32 +88,32 @@ mpstat
 mpstat 2
 ```
 
-### 6. `dstat` - Versatile Resource Statistics
+### 6. `pcp dstat` - Versatile Resource Statistics
 
-`dstat` combines the functionality of several monitoring tools, providing real-time statistics for CPU, memory, disks, network, and more.
+`dstat` combines the functionality of several monitoring tools, providing real-time statistics for CPU, memory, disks, network, and more. The standalone `dstat` package has been retired; the tool is now maintained as part of Performance Co-Pilot and is invoked through `pcp`.
 
-#### Installing `dstat`
+#### Installing Performance Co-Pilot
 
 - **Debian/Ubuntu:**
   ```bash
-  sudo apt-get install dstat
+  sudo apt-get install pcp
   ```
 
 - **CentOS/RHEL:**
   ```bash
-  sudo yum install dstat
+  sudo dnf install pcp-system-tools
   ```
 
 #### Basic Usage
 
 ```bash
-dstat
+pcp dstat
 ```
 
 #### Example: Monitor CPU, Disk, and Network Activity
 
 ```bash
-dstat -cdngy
+pcp dstat -cdngy
 ```
 
 ### 7. `free` - Memory Usage

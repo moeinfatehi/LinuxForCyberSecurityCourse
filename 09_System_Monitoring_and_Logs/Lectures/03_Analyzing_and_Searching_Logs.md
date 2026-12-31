@@ -66,8 +66,10 @@ awk 'pattern {action}' filename
 #### Example: Extract IP Addresses from Logs
 
 ```bash
-awk '/Failed password/ {print $11}' /var/log/auth.log
+awk '/Failed password/ {print $9}' /var/log/auth.log
 ```
+
+Field positions depend on the log format: current Ubuntu writes a single RFC3339 timestamp where older releases wrote separate month, day, and time fields, which shifts every field that follows. `journalctl -u ssh --grep "Failed password"` is the more durable way to select these lines.
 
 ### Common Actions
 
@@ -128,16 +130,17 @@ journalctl --since "1 hour ago"
 #### Example: Show Logs Between Two Dates
 
 ```bash
-journalctl --since "2023-06-01 00:00:00" --until "2023-06-01 23:59:59"
+journalctl --since "2026-12-01 00:00:00" --until "2026-12-01 23:59:59"
 ```
 
 ### Filtering Logs by Unit
 
-#### Example: Show Logs for the sshd Service
+#### Example: Show Logs for the SSH Service
 
 ```bash
-journalctl -u sshd
+journalctl -u ssh
 ```
+- On Debian and Ubuntu the unit is `ssh.service`. `sshd.service` exists only as an alias symlink, which `journalctl` does not resolve, so `journalctl -u sshd` returns nothing.
 
 ### Filtering Logs by Priority
 
@@ -176,16 +179,17 @@ journalctl -p crit
 ### Example 2: Extract Usernames from Authentication Failures with awk
 
 ```bash
-awk '/Failed password/ {print $9}' /var/log/auth.log
+awk '/Failed password/ {print $7}' /var/log/auth.log
 ```
 - This extracts the usernames involved in failed SSH login attempts.
 
-### Example 3: Search and Replace Text in Logs with sed
+### Example 3: Redact an IP Address into a Separate Report with sed
 
 ```bash
-sed -i 's/192.168.1.100/REDACTED/g' /var/log/syslog
+journalctl --since today | sed 's/192\.168\.1\.100/REDACTED/g' > ~/redacted-report.txt
 ```
-- This replaces all instances of a specific IP address with "REDACTED" in the syslog.
+- This writes a redacted copy to a separate report file and leaves the log itself untouched.
+- Never redact a log in place. Editing the record destroys the integrity of the audit trail, which is the whole reason the log is worth keeping. There is also a practical trap: `sed -i` writes a new file and renames it over the old one, so the running `rsyslog` keeps writing to the original inode, which is now unlinked. The live log silently stops growing while the service reports no error.
 
 ## Conclusion
 
