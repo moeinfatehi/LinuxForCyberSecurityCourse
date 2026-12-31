@@ -2,6 +2,18 @@
 
 Welcome to the "Linux for Cyber Security Course" repository. This course is designed to introduce students to the world of Linux with a specific focus on its application in cybersecurity. Through this course, students will gain foundational knowledge of Linux, its distributions, and security features, while also learning to manage and secure Linux environments effectively.
 
+## How to Use This Course
+
+Every module directory holds the same four things. `Lectures/` is the written material and the place to start. `Assignments/` holds the practical tasks, and the solution write-ups sit in that same folder, beside the assignment text they answer. `Resources/` collects further reading for the topic.
+
+Attempt an assignment before you open its solution. The write-ups explain the reasoning behind each step rather than handing you a list of commands to paste, so they are worth a great deal more once you have already wrestled with the problem yourself.
+
+The quiz is in the `quiz/` folder: 113 multiple-choice questions covering the course, available in both English ([`quiz/quiz.md`](quiz/quiz.md)) and Persian ([`quiz/quiz-fa.md`](quiz/quiz-fa.md)), question for question the same in either language. The answer key is [`quiz/key.md`](quiz/key.md). One thing to know before you start: in both question files the correct answer is currently printed in bold inline, so if you want to test yourself cold, cover the options as you read or work from a copy with the bolding stripped out.
+
+For each module the order that works best is: read the lectures, attempt the assignment, compare your approach against the solution, then answer that module's quiz questions. The module reference table below gives each module's question range.
+
+The course was written around Ubuntu, and its commands and file paths assume it. Do the assignments in a disposable virtual machine rather than on a machine you rely on — several of them change system configuration, including bootloader, firewall and sudo settings.
+
 ## Course Structure
 
 This repository is organized to follow the course structure, with each major topic represented as a directory containing further resources, lecture notes, and assignments.
