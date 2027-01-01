@@ -45,12 +45,13 @@ Ensuring that packages are authentic and have not been tampered with is essentia
 
 ### Verifying Packages with APT
 
-APT automatically verifies package integrity using GPG signatures. You can manually check a package with the `dpkg-sig` tool.
+Debian and Ubuntu do not sign individual `.deb` files in normal use. Instead, APT verifies the GPG signature on the repository's `Release` file, which in turn carries the checksums of every package in that repository. To confirm that the files of an already installed package still match the checksums recorded in its metadata, use `debsums`.
 
-#### Example: Verifying a Package
+#### Example: Verifying an Installed Package
 
 ```bash
-dpkg-sig --verify package.deb
+sudo apt-get install debsums
+debsums -c package-name
 ```
 
 ### Verifying Packages with RPM
@@ -118,13 +119,13 @@ sudo apt-get install unattended-upgrades
 sudo dpkg-reconfigure unattended-upgrades
 ```
 
-#### Enabling Automatic Updates with YUM
+#### Enabling Automatic Updates with DNF
 
 ```bash
-sudo yum install yum-cron
-sudo systemctl enable yum-cron
-sudo systemctl start yum-cron
+sudo dnf install dnf-automatic
+sudo systemctl enable --now dnf-automatic.timer
 ```
+- `dnf-automatic` is driven by a systemd timer rather than a long-running service, so it is the timer unit you enable.
 
 ### Regular Security Audits
 

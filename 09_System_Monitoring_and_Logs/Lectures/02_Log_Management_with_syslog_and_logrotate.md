@@ -58,10 +58,11 @@ The main configuration file for `rsyslog` is located at `/etc/rsyslog.conf`. Add
   auth,authpriv.* /var/log/auth.log
   ```
 
-- **Log to a Remote Server**: Send log messages to a remote syslog server.
+- **Log to a Remote Server**: Send log messages to a remote syslog server over TCP.
   ```bash
-  *.* @remote-syslog-server:514
+  *.* @@remote-syslog-server:514
   ```
+  A double `@@` selects TCP; a single `@` sends plaintext UDP, which gives no delivery guarantee and is trivial to spoof. For logs crossing an untrusted network, use an encrypted transport such as RELP (`omrelp`) or the `gtls` driver.
 
 - **Filter by Program Name**: Log messages from a specific program to a separate file.
   ```bash
@@ -94,16 +95,16 @@ The main configuration file for `logrotate` is located at `/etc/logrotate.conf`.
 
 - **Daily Log Rotation**: Rotate logs daily.
   ```bash
-  /var/log/cron {
+  /var/log/syslog {
       daily
       missingok
       rotate 7
       compress
       notifempty
-      create 0640 root utmp
+      create 0640 root adm
       sharedscripts
       postrotate
-          /usr/bin/systemctl reload crond > /dev/null 2>/dev/null || true
+          /usr/lib/rsyslog/rsyslog-rotate
       endscript
   }
   ```
@@ -119,14 +120,14 @@ The main configuration file for `logrotate` is located at `/etc/logrotate.conf`.
       create 0640 root adm
       sharedscripts
       postrotate
-          /usr/bin/systemctl reload rsyslog > /dev/null 2>/dev/null || true
+          /usr/lib/rsyslog/rsyslog-rotate
       endscript
   }
   ```
 
-- **Size-Based Rotation**: Rotate logs when they reach a certain size.
+- **Size-Based Rotation**: Rotate logs when they reach a certain size. On Debian and Ubuntu the general system log is `/var/log/syslog`; the RHEL name `/var/log/messages` does not exist there. Note that `systemd-journald` keeps its own copy of these messages in the journal, which it rotates itself rather than through `logrotate`.
   ```bash
-  /var/log/messages {
+  /var/log/syslog {
       size 100M
       rotate 5
       compress
@@ -135,7 +136,7 @@ The main configuration file for `logrotate` is located at `/etc/logrotate.conf`.
       notifempty
       create 0640 root root
       postrotate
-          /usr/bin/systemctl reload rsyslog > /dev/null 2>/dev/null || true
+          /usr/lib/rsyslog/rsyslog-rotate
       endscript
   }
   ```
@@ -171,7 +172,7 @@ The `-d` flag runs `logrotate` in debug mode, showing what actions it would take
       notifempty
       create 0640 root adm
       postrotate
-          /usr/bin/systemctl reload rsyslog > /dev/null 2>/dev/null || true
+          /usr/lib/rsyslog/rsyslog-rotate
       endscript
   }
   ```
@@ -180,7 +181,7 @@ The `-d` flag runs `logrotate` in debug mode, showing what actions it would take
 
 - Configure `rsyslog` to send all log messages to a remote syslog server:
   ```bash
-  *.* @192.168.1.100:514
+  *.* @@192.168.1.100:514
   ```
 
 ## Conclusion

@@ -118,9 +118,9 @@ sudo apt-get update
 To list all the repositories currently configured on your system, you can use the following command:
 
 ```bash
-grep '^deb ' /etc/apt/sources.list /etc/apt/sources.list.d/*
+apt policy
 ```
-- Lists all active repositories.
+- Lists all active repositories. Ubuntu now ships its sources in the deb822 `.sources` format, using `Types:`, `URIs:`, `Suites:` and `Signed-By:` fields instead of one-line `deb` entries, so you can also read them directly with `cat /etc/apt/sources.list.d/*.sources`.
 
 ## Verifying Package Integrity
 

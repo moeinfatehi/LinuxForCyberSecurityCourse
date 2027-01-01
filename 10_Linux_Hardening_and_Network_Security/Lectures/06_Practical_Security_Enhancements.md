@@ -12,10 +12,12 @@ By default, logs are stored in `/var/log/`. It’s important to ensure that this
 
 #### Example: Securing the Log Directory
 
-1. Set strict permissions on the log directory:
+1. Leave the log directory itself as the distribution ships it. On Ubuntu `/var/log` is `drwxrwxr-x root syslog` (mode 0775, group `syslog`), and that is deliberate: `rsyslog` runs as the unprivileged `syslog` user and must be able to write there, while the `adm` group needs read access for administrators and tools. Tightening the directory to `700 root:root` stops rsyslog writing and breaks logging altogether.
+
+   Harden the sensitive files instead, which is where the exposure actually is:
    ```bash
-   sudo chmod 700 /var/log
-   sudo chown root:root /var/log
+   sudo chmod 640 /var/log/auth.log
+   sudo chgrp adm /var/log/auth.log
    ```
 
 2. Implement log rotation using `logrotate` to prevent log files from growing too large and to ensure old logs are archived or deleted securely.
@@ -34,7 +36,7 @@ By default, logs are stored in `/var/log/`. It’s important to ensure that this
        create 0640 root adm
        sharedscripts
        postrotate
-           /usr/bin/systemctl reload rsyslog > /dev/null 2>/dev/null || true
+           /usr/lib/rsyslog/rsyslog-rotate
        endscript
    }
    ```
@@ -66,9 +68,9 @@ Centralized logging involves sending logs from multiple systems to a central log
    ```bash
    sudo nano /etc/rsyslog.d/remote.conf
    ```
-   Add the following line:
+   Add the following line, using `@@` for TCP rather than a single `@`, which would send the logs as plaintext UDP:
    ```bash
-   *.* @192.168.1.100:514
+   *.* @@192.168.1.100:514
    ```
 
 3. Restart the `rsyslog` service on both the server and client:
@@ -88,8 +90,9 @@ Unnecessary user accounts pose a security risk as they can be exploited by attac
 
 1. List all user accounts:
    ```bash
-   cut -d: -f1 /etc/passwd
+   getent passwd | cut -d: -f1
    ```
+   - `getent` queries every configured name service, so it also shows accounts that come from SSSD, LDAP, or `systemd-userdb`. Reading `/etc/passwd` directly misses all of those.
 
 2. Remove an unnecessary user account:
    ```bash
@@ -98,8 +101,9 @@ Unnecessary user accounts pose a security risk as they can be exploited by attac
 
 3. Alternatively, disable the user account without deleting it:
    ```bash
-   sudo usermod -L username
+   sudo usermod -L -e 1 username
    ```
+   - `-L` on its own only locks the password, which does not stop SSH public-key authentication: a key already in the account's `authorized_keys` still logs in, and that is the realistic way back into a "disabled" account. Adding `-e 1` expires the account itself, which does block it. Setting the login shell to `/usr/sbin/nologin` is the other common way to close it off.
 
 ### 2.2 Implementing Account Lockout Policies
 
@@ -107,11 +111,20 @@ Account lockout policies help prevent brute force attacks by locking an account 
 
 #### Example: Configuring PAM for Account Lockout
 
-1. Edit the `/etc/pam.d/common-auth` file (Debian/Ubuntu) or `/etc/pam.d/system-auth` file (RHEL/CentOS) and add the following line:
+`pam_tally2` was removed from Linux-PAM in version 1.5.0 and is no longer shipped, so a stanza naming it makes PAM fail to load the module. Use `pam_faillock` instead.
+
+1. Set the options in `/etc/security/faillock.conf`:
    ```bash
-   auth required pam_tally2.so deny=5 unlock_time=900
+   deny = 5
+   unlock_time = 900
    ```
    - This configuration locks the account after 5 failed login attempts and unlocks it after 15 minutes.
+2. Add the module to the authentication stack. On Debian and Ubuntu, add it through `pam-auth-update` or a local profile rather than editing `/etc/pam.d/common-auth` by hand, since that file is managed by `pam-auth-update` and local changes inside its markers are overwritten on upgrade:
+   ```bash
+   auth required pam_faillock.so preauth silent deny=5 unlock_time=900
+   auth [default=die] pam_faillock.so authfail deny=5 unlock_time=900
+   account required pam_faillock.so
+   ```
 
 ### 2.3 Monitoring User Activity
 
@@ -141,9 +154,9 @@ Web servers are often targeted by attackers. Properly configuring and securing t
    sudo a2dismod status
    ```
 
-2. Enforce HTTPS by redirecting HTTP traffic to HTTPS:
+2. Enforce HTTPS by redirecting HTTP traffic to HTTPS. The redirect belongs in the enabled `*:80` site, which is `000-default.conf`; `default-ssl.conf` is the `:443` vhost, so a `<VirtualHost *:80>` block there would never serve the plaintext port:
    ```bash
-   sudo nano /etc/apache2/sites-available/default-ssl.conf
+   sudo nano /etc/apache2/sites-available/000-default.conf
    ```
    Add the following lines:
    ```bash
@@ -151,6 +164,11 @@ Web servers are often targeted by attackers. Properly configuring and securing t
        ServerName example.com
        Redirect permanent / https://example.com/
    </VirtualHost>
+   ```
+   Then make sure the site is enabled and reload Apache:
+   ```bash
+   sudo a2ensite 000-default
+   sudo systemctl reload apache2
    ```
 
 3. Enable the SSL module and restart Apache:

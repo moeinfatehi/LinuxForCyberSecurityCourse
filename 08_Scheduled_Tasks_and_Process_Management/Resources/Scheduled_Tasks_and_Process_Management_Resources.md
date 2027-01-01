@@ -32,9 +32,9 @@
   - [https://htop.dev/](https://htop.dev/)
   - An interactive process viewer for Unix systems, providing a more user-friendly interface compared to `top`.
 
-- **Gnome Schedule**
-  - [https://sourceforge.net/projects/gnome-schedule/](https://sourceforge.net/projects/gnome-schedule/)
-  - A graphical user interface (GUI) tool for managing cron jobs and `at` tasks.
+- **Cockpit**
+  - [https://cockpit-project.org/](https://cockpit-project.org/)
+  - A web-based server administration interface with a timers panel for creating and managing scheduled tasks.
 
 ## Videos
 

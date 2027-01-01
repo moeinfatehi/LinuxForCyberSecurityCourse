@@ -16,9 +16,9 @@ This document provides a list of resources for the "System Installation and Arch
 
 ## Websites
 
-- [Linux From Scratch](http://www.linuxfromscratch.org/)
+- [Linux From Scratch](https://www.linuxfromscratch.org/)
   - Provides step-by-step instructions on building your own Linux system from the ground up. Great for understanding system architecture and compilation.
-- [Arch Wiki Installation Guide](https://wiki.archlinux.org/index.php/installation_guide)
+- [Arch Wiki Installation Guide](https://wiki.archlinux.org/title/installation_guide)
   - Detailed guide on installing Arch Linux, known for its DIY approach which is excellent for learning about system architecture.
 - [The Filesystem Hierarchy Standard (FHS)](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html)
   - Official documentation on the Filesystem Hierarchy Standard, providing a detailed explanation of the purpose of each directory in the system.

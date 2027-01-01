@@ -9,10 +9,10 @@ A package manager is a collection of tools that automate the process of installi
 ### Types of Package Managers
 
 - **APT (Advanced Package Tool)**: Used in Debian-based distributions like Ubuntu.
-- **RPM (Red Hat Package Manager)**: Used in Red Hat-based distributions like CentOS and Fedora.
+- **RPM (Red Hat Package Manager)**: Used in Red Hat-based distributions like CentOS Stream, Rocky Linux, AlmaLinux, and Fedora.
 - **Pacman**: Used in Arch Linux.
-- **YUM (Yellowdog Updater, Modified)**: Used in CentOS and Fedora.
-- **DNF (Dandified YUM)**: The next-generation version of YUM, used in Fedora.
+- **DNF (Dandified YUM)**: The package manager of Fedora, RHEL, and CentOS Stream. Current Fedora releases ship it as `dnf5`.
+- **YUM (Yellowdog Updater, Modified)**: The predecessor of DNF. On current Red Hat-based systems, `yum` is only a compatibility symlink to `dnf`.
 - **Zypper**: Used in openSUSE.
 
 ## Benefits of Using a Package Manager

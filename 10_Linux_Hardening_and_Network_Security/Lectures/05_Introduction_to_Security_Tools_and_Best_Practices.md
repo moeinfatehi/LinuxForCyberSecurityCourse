@@ -53,18 +53,19 @@ AIDE (Advanced Intrusion Detection Environment) is a file integrity monitoring t
   sudo yum install aide
   ```
 
-1. Initialize the AIDE database:
+1. Initialize the database and install it in one step. The `aide-common` package ships `aideinit` for exactly this:
    ```bash
-   sudo aide --init
+   sudo aideinit
    ```
-2. Move the initialized database to the active location:
+   - Doing it by hand instead means running `sudo aide --init` and then moving the result into place. The packaged configuration sets `database_in=file:/var/lib/aide/aide.db` and `database_out=file:/var/lib/aide/aide.db.new`, with no `.gz` suffix on either path even though `gzip_dbout=yes` means the contents are gzip-compressed - AIDE just never appends the extension. So `file` on the database reports gzip compressed data and `zcat` reads it, while plain `cat` or `grep` will only give you binary noise:
    ```bash
-   sudo mv /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz
+   sudo mv /var/lib/aide/aide.db.new /var/lib/aide/aide.db
    ```
-3. Run a check to compare the current system state to the database:
+2. Run a check to compare the current system state to the database:
    ```bash
    sudo aide --check
    ```
+   - The package also installs a `dailyaidecheck.timer`, so once the database is initialised this comparison runs daily on its own and mails the report.
 
 ## 2. Basic Intrusion Detection and Prevention
 
@@ -96,39 +97,45 @@ Intrusion Detection Systems (IDS) monitor network traffic and system activity fo
      [sshd]
      enabled = true
      port = ssh
-     logpath = /var/log/auth.log
      maxretry = 5
      ```
+   - No `logpath` is set here on purpose. On Debian and Ubuntu, `paths-debian.conf` sets `sshd_backend = systemd` because these services log to the journal, and the systemd backend reads the journal instead of a file, so `logpath` is ignored. Set it only alongside an explicit `backend = polling`, and then only if you have configured rsyslog to write `/var/log/auth.log`.
 3. Restart the `fail2ban` service:
    ```bash
    sudo systemctl restart fail2ban
    ```
 
-### 2.2 `Snort` - Network Intrusion Detection System
+### 2.2 `Suricata` - Network Intrusion Detection System
 
-Snort is a powerful, open-source network intrusion detection system (NIDS) that can detect and alert you to potential network attacks.
+Suricata is a powerful, open-source network intrusion detection system (NIDS) that can detect and alert you to potential network attacks. It is the IDS packaged by Debian, Ubuntu, and Fedora, and it reads the same rule format as Snort.
 
-#### Example: Installing and Configuring Snort
+#### Example: Installing and Configuring Suricata
 
-1. **Install Snort**:
+1. **Install Suricata**:
    - **Debian/Ubuntu**:
      ```bash
-     sudo apt-get install snort
+     sudo apt-get install suricata
      ```
 
    - **CentOS/RHEL**:
      ```bash
-     sudo yum install snort
+     sudo dnf install suricata
      ```
 
-2. **Configure Snort**:
-   - Edit the Snort configuration file `/etc/snort/snort.conf` to specify your network settings and alert options.
+2. **Configure Suricata**:
+   - Edit the configuration file `/etc/suricata/suricata.yaml` to specify your network settings, the interface to watch, and alert outputs.
+   - Fetch and update the rule set:
+     ```bash
+     sudo suricata-update
+     ```
 
-3. **Start Snort** in IDS mode:
+3. **Start Suricata** in IDS mode:
    ```bash
-   sudo snort -A console -i eth0 -c /etc/snort/snort.conf
+   sudo suricata -c /etc/suricata/suricata.yaml -i enp3s0
    ```
-   - This command runs Snort in alert mode, monitoring the `eth0` interface.
+   - This command runs Suricata against the named interface. Alerts are written to `/var/log/suricata/fast.log` and, in JSON form, to `eve.json`.
+
+Snort is the other well-known NIDS in this space. Snort 2 has reached end of life, and Snort 3 is configured through a Lua file (`snort.lua`) rather than the older `snort.conf`. Neither is packaged in the Ubuntu archive, so Snort 3 has to be installed from upstream.
 
 ## 3. Basic Penetration Testing Tools
 
@@ -153,10 +160,7 @@ Metasploit is a powerful framework for discovering vulnerabilities, developing e
 
 #### Example: Installing and Running Metasploit
 
-- **Debian/Ubuntu**:
-  ```bash
-  sudo apt-get install metasploit-framework
-  ```
+Metasploit is not in the Ubuntu or Debian archive and never has been, so there is no `apt` package to install. It comes preinstalled on security-oriented distributions such as Kali and Parrot; elsewhere, install it with Rapid7's own installer from the Metasploit website, which adds the project's repository and keeps the framework updated.
 
 1. Start the Metasploit console:
    ```bash
@@ -201,4 +205,4 @@ Use a layered security approach that combines multiple security measures, such a
 
 ## Conclusion
 
-Linux offers a wide range of security tools to help protect your system from threats. By implementing auditing with `auditd`, intrusion detection with `fail2ban` and Snort, and using penetration testing tools like `nmap` and Metasploit, you can strengthen your security posture. Following best practices like regular updates, monitoring logs, and applying the principle of least privilege will further enhance your system's security. In the next lecture, we'll focus on practical security enhancements that can be applied to your Linux environment.
+Linux offers a wide range of security tools to help protect your system from threats. By implementing auditing with `auditd`, intrusion detection with `fail2ban` and Suricata, and using penetration testing tools like `nmap` and Metasploit, you can strengthen your security posture. Following best practices like regular updates, monitoring logs, and applying the principle of least privilege will further enhance your system's security. In the next lecture, we'll focus on practical security enhancements that can be applied to your Linux environment.

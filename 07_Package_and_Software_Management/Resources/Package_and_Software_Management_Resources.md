@@ -19,7 +19,7 @@
 ## Websites
 
 - **APT Documentation**
-  - [https://wiki.debian.org/Apt](https://wiki.debian.org/Apt)
+  - [https://wiki.debian.org/AptCLI](https://wiki.debian.org/AptCLI)
   - Official documentation for APT, including tutorials and best practices.
 
 - **RPM Documentation**
@@ -27,15 +27,15 @@
   - Official documentation for RPM, including guides and reference material.
 
 - **YUM and DNF Documentation**
-  - [https://dnf.readthedocs.io/](https://dnf.readthedocs.io/)
+  - [https://dnf.readthedocs.io/en/latest/](https://dnf.readthedocs.io/en/latest/)
   - Comprehensive documentation for YUM and its successor, DNF.
 
 - **Snapcraft Documentation**
-  - [https://snapcraft.io/docs](https://snapcraft.io/docs)
+  - [https://snapcraft.io/docs/](https://snapcraft.io/docs/)
   - Official documentation for Snap, including tutorials and best practices.
 
 - **Flatpak Documentation**
-  - [https://docs.flatpak.org/](https://docs.flatpak.org/)
+  - [https://docs.flatpak.org/en/latest/](https://docs.flatpak.org/en/latest/)
   - Official documentation for Flatpak, including setup guides and usage instructions.
 
 ## Tools
@@ -43,10 +43,6 @@
 - **Synaptic Package Manager**
   - A graphical package manager for APT, providing an easy-to-use interface for managing software on Debian-based systems.
   - [https://www.nongnu.org/synaptic/](https://www.nongnu.org/synaptic/)
-
-- **Yum Extender (Yumex)**
-  - A graphical interface for YUM, making it easier to manage packages on Red Hat-based systems.
-  - [https://fedorahosted.org/yumex/](https://fedorahosted.org/yumex/)
 
 ## Videos
 

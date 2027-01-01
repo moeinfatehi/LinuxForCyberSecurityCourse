@@ -16,7 +16,7 @@ sudo apt-get install build-essential
 ### Installing Development Tools on Red Hat-based Systems
 
 ```bash
-sudo yum groupinstall "Development Tools"
+sudo dnf group install "Development Tools"
 ```
 
 ## General Steps for Installing Software from Source

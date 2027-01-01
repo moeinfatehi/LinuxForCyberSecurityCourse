@@ -19,7 +19,7 @@
 ## Websites
 
 - **The Linux Documentation Project**
-  - [https://www.tldp.org/](https://www.tldp.org/)
+  - [https://tldp.org/](https://tldp.org/)
   - Extensive documentation and guides on various aspects of Linux, including user and permission management.
 
 - **Linux.org Tutorials**
@@ -29,7 +29,7 @@
 ## Tools
 
 - **Webmin**
-  - [https://www.webmin.com/](https://www.webmin.com/)
+  - [https://webmin.com/](https://webmin.com/)
   - A web-based interface for system administration, including managing users and permissions.
 
 - **chage**

@@ -99,10 +99,11 @@ Two-factor authentication adds an additional layer of security by requiring a se
    ```bash
    auth required pam_google_authenticator.so
    ```
-4. Edit the SSH configuration file (`/etc/ssh/sshd_config`) to enable challenge-response authentication:
+4. Edit the SSH configuration file (`/etc/ssh/sshd_config`) to enable keyboard-interactive authentication:
    ```bash
-   ChallengeResponseAuthentication yes
+   KbdInteractiveAuthentication yes
    ```
+   - This option was named `ChallengeResponseAuthentication` before OpenSSH 8.7, which now keeps that spelling only as a deprecated alias.
 5. Restart the SSH service:
    ```bash
    sudo systemctl restart sshd
@@ -114,27 +115,55 @@ Ensuring that users have strong passwords is critical for system security. You c
 
 ### 3.1 Configuring Password Strength Requirements
 
-You can configure password strength requirements using the `pam_pwquality` module.
+You can configure password strength requirements using the `pam_pwquality` module. On current Ubuntu releases the module is already active in `/etc/pam.d/common-password` as `pam_pwquality.so retry=3`, so the work is to configure it rather than to add it.
+
+Do not hand-edit `/etc/pam.d/common-password` or `/etc/pam.d/common-auth`. Both carry a header stating that they are managed by `pam-auth-update`, and anything written between their `# here are the per-package modules` and `# end of pam-auth-update config` markers is overwritten on upgrade. Set the module's options in its own configuration file, and use `pam-auth-update` to enable or disable profiles.
 
 #### Example: Enforcing Strong Passwords
 
-1. Edit the `/etc/pam.d/common-password` file (Debian/Ubuntu) or `/etc/pam.d/system-auth` file (RHEL/CentOS) and add the following line:
+1. Make sure the module is installed:
    ```bash
-   password requisite pam_pwquality.so retry=3 minlen=12 dcredit=-1 ucredit=-1 ocredit=-1 lcredit=-1
+   sudo apt-get install libpam-pwquality
+   ```
+2. Set the policy in `/etc/security/pwquality.conf`:
+   ```bash
+   minlen = 12
+   dcredit = -1
+   ucredit = -1
+   ocredit = -1
+   lcredit = -1
    ```
    - This configuration requires passwords to be at least 12 characters long and contain at least one digit, one uppercase letter, one lowercase letter, and one special character.
+3. Confirm the profile is enabled in the PAM stack:
+   ```bash
+   sudo pam-auth-update
+   ```
 
 ### 3.2 Locking Accounts After Failed Login Attempts
 
 You can configure PAM to lock user accounts after a certain number of failed login attempts.
 
+`pam_tally2` was removed from Linux-PAM in version 1.5.0 and is no longer shipped, so a stanza naming it makes PAM fail to load the module. Use `pam_faillock`, which takes three lines rather than one: a `preauth` call ahead of the authentication modules, an `authfail` call after them, and an `account` call.
+
 #### Example: Account Lockout Policy
 
-1. Edit the `/etc/pam.d/common-auth` file (Debian/Ubuntu) or `/etc/pam.d/system-auth` file (RHEL/CentOS) and add the following line:
+1. Set the options in `/etc/security/faillock.conf`:
    ```bash
-   auth required pam_tally2.so deny=5 unlock_time=900
+   deny = 5
+   unlock_time = 900
    ```
    - This configuration locks the account after 5 failed login attempts and unlocks it after 15 minutes.
+2. Add the module to the authentication stack. On Debian and Ubuntu, add it through `pam-auth-update` or a local profile rather than editing `/etc/pam.d/common-auth` by hand:
+   ```bash
+   auth required pam_faillock.so preauth silent deny=5 unlock_time=900
+   auth [default=die] pam_faillock.so authfail deny=5 unlock_time=900
+   account required pam_faillock.so
+   ```
+3. Inspect and clear lockouts with the `faillock` command:
+   ```bash
+   sudo faillock --user username
+   sudo faillock --user username --reset
+   ```
 
 ## 4. Firewall Configuration
 
@@ -146,13 +175,14 @@ Firewalls are a critical component of Linux security, helping control incoming a
 
 #### Example: Basic `ufw` Configuration
 
-1. Enable `ufw`:
-   ```bash
-   sudo ufw enable
-   ```
-2. Allow SSH traffic:
+1. Allow SSH traffic:
    ```bash
    sudo ufw allow ssh
+   ```
+   - Add this rule **before** enabling the firewall. The default incoming policy is deny, so enabling `ufw` first on a remote machine drops your own SSH session and locks you out.
+2. Enable `ufw`:
+   ```bash
+   sudo ufw enable
    ```
 3. Allow specific ports (e.g., HTTP and HTTPS):
    ```bash
@@ -193,26 +223,27 @@ You can configure your system to automatically install security updates.
 
 #### Example: Configuring Automatic Updates on Debian/Ubuntu
 
-1. Install the `unattended-upgrades` package:
+1. `unattended-upgrades` is installed and enabled by default on current Ubuntu releases, so verify it rather than installing it, and check what it would do:
    ```bash
-   sudo apt-get install unattended-upgrades
+   apt policy unattended-upgrades
+   sudo unattended-upgrade --dry-run --debug
    ```
-2. Configure automatic updates:
+2. Tune the two configuration files it ships. `/etc/apt/apt.conf.d/50unattended-upgrades` selects which origins are upgraded automatically and whether to reboot; `/etc/apt/apt.conf.d/20auto-upgrades` controls how often the check runs:
    ```bash
    sudo dpkg-reconfigure --priority=low unattended-upgrades
    ```
 
 #### Example: Configuring Automatic Updates on RHEL/CentOS
 
-1. Install the `yum-cron` package:
+1. Install the `dnf-automatic` package:
    ```bash
-   sudo yum install yum-cron
+   sudo dnf install dnf-automatic
    ```
-2. Enable and start the `yum-cron` service:
+2. Enable and start its timer:
    ```bash
-   sudo systemctl enable yum-cron
-   sudo systemctl start yum-cron
+   sudo systemctl enable --now dnf-automatic.timer
    ```
+   - `dnf-automatic` runs from a systemd timer rather than a long-running service, so it is the timer unit you enable. It replaced `yum-cron`, which was dropped around RHEL 8 and Fedora 22.
 
 ## 6. Introduction to Hardening Guidelines
 
