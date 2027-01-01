@@ -27,11 +27,20 @@ Engage with practical tasks that reinforce your understanding and skills in comm
 
 - [Command Line Mastery Assignments](Assignments/04_Command_Line_Mastery_Assignments.md)
 
+All four assignments have solution write-ups, beside the assignment text in the same `Assignments/` folder. Try each assignment before you read its write-up.
+
 ### Resources
 
 Enhance your learning with additional materials that complement the lectures and assignments:
 
 - [Command Line Mastery Resources](Resources/04_Command_Line_Mastery_Resources.md)
+
+### Quiz
+
+Check your command line knowledge against the course quiz, where questions 25–35 test this module:
+
+- [Course Quiz (English)](../quiz/quiz.md)
+- [Course Quiz (Persian)](../quiz/quiz-fa.md), the same questions under the same numbers
 
 ## Contributing
 

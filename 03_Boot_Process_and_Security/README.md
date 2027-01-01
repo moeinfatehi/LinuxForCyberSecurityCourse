@@ -28,11 +28,20 @@ Engage with practical tasks and challenges that reinforce your understanding of 
 
 - [Boot Process and Security Assessments](Assignments/03_Boot_Process_and_Security_Assignments.md)
 
+None of this module's three assignments has a solution write-up yet. Where write-ups exist elsewhere in the course, they sit in the same `Assignments/` folder as the assignment text.
+
 ### Resources
 
 Enhance your learning with additional materials that complement the lectures and assignments:
 
 - [Boot Process and Security Resources](Resources/03_Boot_Process_and_Security_Resources.md)
+
+### Quiz
+
+The course quiz does not yet cover this module — none of its 113 questions test the boot process. Until that gap is filled, work through the three self-check questions at the end of the module assignments:
+
+- [Boot Process Security self-check questions](Assignments/03_Boot_Process_and_Security_Assignments.md)
+- [Course Quiz (English)](../quiz/quiz.md) and [Course Quiz (Persian)](../quiz/quiz-fa.md), for the other nine modules
 
 ## Contributing
 

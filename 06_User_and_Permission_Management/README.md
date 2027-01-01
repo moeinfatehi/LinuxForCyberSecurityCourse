@@ -18,9 +18,16 @@
 
 - [User and Permission Management Assignments](Assignments/User_and_Permission_Management_Assignments.md)
 
+All four assignments have solution write-ups, beside the assignment text in the same `Assignments/` folder.
+
 ### Resources
 
 - [User and Permission Management Resources](Resources/User_and_Permission_Management_Resources.md)
+
+### Quiz
+
+- [Course Quiz (English)](../quiz/quiz.md) — questions 45–53 cover this module
+- [Course Quiz (Persian)](../quiz/quiz-fa.md) — the same questions, identically numbered
 
 ## Contributing
 

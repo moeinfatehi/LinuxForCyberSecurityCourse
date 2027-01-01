@@ -21,9 +21,16 @@
 
 - [Package and Software Management Assignments](Assignments/Package_and_Software_Management_Assignments.md)
 
+All four assignments have solution write-ups, beside the assignment text in the same `Assignments/` folder.
+
 ### Resources
 
 - [Package and Software Management Resources](Resources/Package_and_Software_Management_Resources.md)
+
+### Quiz
+
+- [Course Quiz (English)](../quiz/quiz.md) — questions 54–63 cover this module
+- [Course Quiz (Persian)](../quiz/quiz-fa.md) — the same questions, identically numbered
 
 ## Contributing
 

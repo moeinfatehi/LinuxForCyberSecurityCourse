@@ -16,9 +16,16 @@
 
 - [Scheduled Tasks and Process Management Assignments](Assignments/Scheduled_Tasks_and_Process_Management_Assignments.md)
 
+All three assignments have solution write-ups, beside the assignment text in the same `Assignments/` folder.
+
 ### Resources
 
 - [Scheduled Tasks and Process Management Resources](Resources/Scheduled_Tasks_and_Process_Management_Resources.md)
+
+### Quiz
+
+- [Course Quiz (English)](../quiz/quiz.md) — questions 64–74 cover this module
+- [Course Quiz (Persian)](../quiz/quiz-fa.md) — the same questions, identically numbered
 
 ## Contributing
 

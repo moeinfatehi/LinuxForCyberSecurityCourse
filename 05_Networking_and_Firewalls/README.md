@@ -18,9 +18,16 @@
 
 - [Networking and Firewalls Assignments](Assignments/05_Networking_and_Firewalls_Assignments.md)
 
+All three assignments have solution write-ups, beside the assignment text in the same `Assignments/` folder.
+
 ### Resources
 
 - [Networking and Firewalls Resources](Resources/05_Networking_and_Firewalls_Resources.md)
+
+### Quiz
+
+- [Course Quiz (English)](../quiz/quiz.md) — questions 36–44 cover this module
+- [Course Quiz (Persian)](../quiz/quiz-fa.md) — the same questions, identically numbered
 
 ## Contributing
 
