@@ -28,7 +28,7 @@ Engage with practical tasks and challenges that reinforce your understanding of 
 
 - [Boot Process and Security Assessments](Assignments/03_Boot_Process_and_Security_Assignments.md)
 
-None of this module's three assignments has a solution write-up yet. Where write-ups exist elsewhere in the course, they sit in the same `Assignments/` folder as the assignment text.
+All three assignments have solution write-ups, beside the assignment text in the same `Assignments/` folder.
 
 ### Resources
 

@@ -28,7 +28,7 @@ Practical tasks and projects to apply the concepts learned in the lectures. Thes
 
 - [Introduction to Linux Assignments](Assignments/01_Introduction_to_Linux_Assignments.md): Includes a series of tasks designed to deepen your practical understanding of Linux.
 
-Neither of this module's two assignments has a solution write-up yet. Where write-ups exist elsewhere in the course, they sit in the same `Assignments/` folder as the assignment text.
+Both of this module's assignments have solution write-ups, beside the assignment text in the same `Assignments/` folder. Try each assignment before you read its write-up.
 
 ### Resources
 

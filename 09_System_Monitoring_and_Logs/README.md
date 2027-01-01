@@ -18,7 +18,7 @@
 
 - [System Monitoring and Logs Assignments](Assignments/System_Monitoring_and_Logs_Assignments.md)
 
-Assignments 1 and 2 have solution write-ups, beside the assignment text in the same `Assignments/` folder. Assignment 3 does not have one yet.
+All three assignments have solution write-ups, beside the assignment text in the same `Assignments/` folder.
 
 ### Resources
 

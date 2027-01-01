@@ -79,21 +79,21 @@ This repository is organized to follow the course structure, with each major top
 
 ### Module Reference
 
-The same ten modules at a glance. Solution write-ups sit beside the assignment text in each module's `Assignments/` folder; where a module shows fewer solutions than assignments, the remaining ones are still to be written.
+The same ten modules at a glance. Solution write-ups sit beside the assignment text in each module's `Assignments/` folder, and every assignment in the course now has one.
 
 | Module | Lectures | Assignments | Solutions | Quiz Questions |
 | --- | ---: | ---: | --- | --- |
-| [01 · Introduction to Linux](01_Introduction_to_Linux/README.md) | 4 | 2 | None yet | [1–10](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
-| [02 · System Installation and Architecture](02_System_Installation_and_Architecture/README.md) | 4 | 3 | 2 (Assignments 2 and 3) | [11–24](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
-| [03 · Boot Process and Security](03_Boot_Process_and_Security/README.md) | 4 | 3 | None yet | No quiz questions cover this module yet |
+| [01 · Introduction to Linux](01_Introduction_to_Linux/README.md) | 4 | 2 | All 2 | [1–10](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
+| [02 · System Installation and Architecture](02_System_Installation_and_Architecture/README.md) | 4 | 3 | All 3 | [11–24](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
+| [03 · Boot Process and Security](03_Boot_Process_and_Security/README.md) | 4 | 3 | All 3 | No quiz questions cover this module yet |
 | [04 · Command Line Mastery](04_Command_Line_Mastery/README.md) | 3 | 4 | All 4 | [25–35](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
 | [05 · Networking and Firewalls](05_Networking_and_Firewalls/README.md) | 3 | 3 | All 3 | [36–44](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
 | [06 · User and Permission Management](06_User_and_Permission_Management/README.md) | 3 | 4 | All 4 | [45–53](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
 | [07 · Package and Software Management](07_Package_and_Software_Management/README.md) | 5 | 4 | All 4 | [54–63](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
 | [08 · Scheduled Tasks and Process Management](08_Scheduled_Tasks_and_Process_Management/README.md) | 2 | 3 | All 3 | [64–74](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
-| [09 · System Monitoring and Logs](09_System_Monitoring_and_Logs/README.md) | 3 | 3 | 2 (Assignments 1 and 2) | [75–93](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
-| [10 · Linux Hardening and Network Security](10_Linux_Hardening_and_Network_Security/README.md) | 6 | 4 | None yet | [94–113](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
-| **Total** | **37** | **33** | **22** | **113** |
+| [09 · System Monitoring and Logs](09_System_Monitoring_and_Logs/README.md) | 3 | 3 | All 3 | [75–93](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
+| [10 · Linux Hardening and Network Security](10_Linux_Hardening_and_Network_Security/README.md) | 6 | 4 | All 4 | [94–113](quiz/quiz.md) · [Persian](quiz/quiz-fa.md) |
+| **Total** | **37** | **33** | **33** | **113** |
 
 ## Getting Started
 
