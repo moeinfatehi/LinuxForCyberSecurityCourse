@@ -11,6 +11,33 @@ The repository currently holds 37 lectures across ten modules, 4,807 lines of le
 not volume. It is that almost none of it is checkable, and nothing tells a learner what order to
 read it in or whether they have understood it.
 
+## Status, 1 January 2027
+
+The survey below was taken against commit `461f1e3`, before three of its own Tier 0 items were
+carried out. Those three have since landed, and the text has deliberately not been rewritten around
+them, so read sections 1 and 5 as the state of the tree at the time of the survey rather than as
+the state today:
+
+- **Navigation and the quizzes** (Tier 0, item 1) — done in `a70f91a`. The main README now carries
+  a "How to Use This Course" section and a module reference table, each module README links its own
+  quiz range, and `quiz/README.md` explains the three quiz files. The Topic 3 mislabelling and the
+  shifting heading levels described under "Two cross-cutting defects" were fixed at the same time.
+  The inline bolded answers remain, so the rest of that criticism stands.
+- **The missing assignment solutions** (Tier 0, item 2) — done in `613dfa5`. All 33 assignments now
+  have a write-up, which makes the "22 solutions" figure above, the Solutions column in section 1's
+  table, and the per-module remarks for modules 01, 02, 03, 09 and 10 out of date. The same change
+  gave every write-up a `.md` extension and consistent numbering, which closes the format split
+  described in section 3, item 8 — though the contribution standard asked for there is still not
+  written.
+- **The factual and currency fixes** (Tier 0, item 3) — *partly* done in `ce7b2ae`, which covers
+  modules 07 and 09 and the dead resource links. `dnf`, the deb822 `.sources` format and `debsums`
+  are all in module 07 now, so the three "appears nowhere" claims about them no longer hold.
+  Module 01's distribution lecture is untouched: the RHEL-as-parent-of-Fedora error, the "YUM for
+  Fedora" line and the CentOS popularity ranking are still in the tree exactly as described below.
+
+Nothing else in this plan has been started. The line counts throughout were taken before all three
+merges and have not been recounted.
+
 ---
 
 ## 1. Where each module stands
